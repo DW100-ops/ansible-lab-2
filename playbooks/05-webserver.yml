@@ -1,4 +1,4 @@
----
+﻿---
 - name: Deploy Dynamic HTML Page
   hosts: webservers
   become: true
@@ -23,10 +23,11 @@
       ansible.builtin.service:
         name: nginx
         state: started
-        enabled: true
+        use: service
 
   handlers:
     - name: Restart Nginx
       ansible.builtin.service:
         name: nginx
         state: restarted
+        use: service
