@@ -1,9 +1,10 @@
 ---
-- name: Install PostgreSQL on database server
+- name: Install PostgreSQL and Python driver
   ansible.builtin.apt:
     name:
       - postgresql
       - postgresql-contrib
+      - python3-psycopg2
     state: present
     update_cache: true
   tags:
@@ -16,3 +17,16 @@
     use: service
   tags:
     - service
+
+- name: Create PostgreSQL database
+  ansible.builtin.command: su - postgres -c "psql -tc \"SELECT 1 FROM pg_database WHERE datname = 'company_db'\" | grep -q 1 || psql -c \"CREATE DATABASE company_db;\""
+  changed_when: false
+  tags:
+    - database
+
+- name: Create PostgreSQL user with Vault credentials
+  ansible.builtin.command: su - postgres -c "psql -tc \"SELECT 1 FROM pg_roles WHERE rolname = '{{ db_username }}'\" | grep -q 1 || psql -c \"CREATE USER {{ db_username }} WITH PASSWORD '{{ db_password }}';\""
+  no_log: true
+  changed_when: false
+  tags:
+    - database

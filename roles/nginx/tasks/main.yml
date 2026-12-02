@@ -7,12 +7,31 @@
   tags:
     - install
 
-- name: Ensure Nginx configuration directory exists
-  ansible.builtin.file:
-    path: /etc/nginx
-    state: directory
+- name: Configure Nginx using Jinja2 template
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/default
+    mode: '0644'
+  notify: Restart Nginx
   tags:
-    - directory
+    - config
+
+- name: Deploy customized HTML page
+  ansible.builtin.template:
+    src: ../../../templates/index.html.j2
+    dest: "{{ nginx_document_root }}/index.html"
+    mode: '0644'
+  vars:
+    application_name: Production Web Portal
+    environment_name: Production
+  tags:
+    - deploy
+
+- name: Validate Nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+  tags:
+    - validate
 
 - name: Start Nginx
   ansible.builtin.service:

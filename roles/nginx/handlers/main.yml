@@ -1,2 +1,6 @@
 ---
-# handlers file for roles/nginx
+- name: Restart Nginx
+  ansible.builtin.service:
+    name: "{{ nginx_service_name }}"
+    state: restarted
+    use: service
