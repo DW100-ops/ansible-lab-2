@@ -1,0 +1,17 @@
+---
+- name: Install Multiple Packages
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Install required packages on Ubuntu
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      when: ansible_distribution == "Ubuntu"
+      loop:
+        - nginx
+        - curl
+        - git
+        - vim
+        - wget

@@ -1,0 +1,16 @@
+---
+- name: Install common packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - vim
+      - git
+      - wget
+    state: present
+    update_cache: true
+
+- name: Create DevOps directory
+  ansible.builtin.file:
+    path: /opt/devops
+    state: directory
+    mode: '0755'

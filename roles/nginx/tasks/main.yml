@@ -1,0 +1,23 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: "{{ nginx_package_name }}"
+    state: present
+    update_cache: true
+  tags:
+    - install
+
+- name: Ensure Nginx configuration directory exists
+  ansible.builtin.file:
+    path: /etc/nginx
+    state: directory
+  tags:
+    - directory
+
+- name: Start Nginx
+  ansible.builtin.service:
+    name: "{{ nginx_service_name }}"
+    state: started
+    use: service
+  tags:
+    - service

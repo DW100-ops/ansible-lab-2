@@ -1,0 +1,12 @@
+---
+- name: Collect Server Information (Student Exercise 3)
+  hosts: all
+  tasks:
+    - name: Display Server Report
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_hostname }}"
+          - "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+          - "IP Address: {{ ansible_all_ipv4_addresses[0] | default('N/A') }}"
+          - "Architecture: {{ ansible_architecture }}"
+          - "Total Memory (MB): {{ ansible_memtotal_mb }}"

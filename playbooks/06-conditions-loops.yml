@@ -1,0 +1,39 @@
+---
+- name: Conditions and Loops Lab (Student Exercise 4)
+  hosts: all
+  become: true
+  tasks:
+    - name: Install Nginx, Git, Curl and Vim on Ubuntu
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      when: ansible_distribution == "Ubuntu"
+      loop:
+        - nginx
+        - git
+        - curl
+        - vim
+
+    - name: Create five Linux users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - devops
+        - developer
+        - tester
+        - analyst
+        - auditor
+
+    - name: Create five directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - /opt/application
+        - /opt/application/logs
+        - /opt/application/config
+        - /opt/application/backup
+        - /opt/application/scripts

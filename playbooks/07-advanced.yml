@@ -1,0 +1,23 @@
+---
+- name: Error Handling, Delegation and Serial Deployment
+  hosts: webservers
+  become: true
+  serial: 1
+  tasks:
+    - name: Execute command on control host via delegation
+      ansible.builtin.command: hostname
+      delegate_to: localhost
+      changed_when: false
+
+    - name: Application deployment with block/rescue/always
+      block:
+        - name: Simulate deployment failure
+          ansible.builtin.command: /bin/false
+      rescue:
+        - name: Handle deployment failure
+          ansible.builtin.debug:
+            msg: "Deployment failed on {{ inventory_hostname }}. Running recovery tasks."
+      always:
+        - name: Display final status
+          ansible.builtin.debug:
+            msg: "Deployment process completed on {{ inventory_hostname }}."

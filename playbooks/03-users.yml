@@ -1,0 +1,15 @@
+---
+- name: Create Multiple Users
+  hosts: all
+  become: true
+  tasks:
+    - name: Create 5 Linux users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - devops
+        - developer
+        - tester
+        - sysadmin
+        - operator

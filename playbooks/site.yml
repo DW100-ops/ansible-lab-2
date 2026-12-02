@@ -1,0 +1,21 @@
+---
+- name: Configure Web Servers
+  hosts: webservers
+  become: true
+  roles:
+    - common
+    - nginx
+
+- name: Configure Database Server with Vault Secrets
+  hosts: dbservers
+  become: true
+  vars_files:
+    - ../vault/secrets.yml
+  roles:
+    - common
+    - postgresql
+  tasks:
+    - name: Verify Vault secret loaded safely
+      ansible.builtin.debug:
+        msg: "Database user {{ db_username }} configured"
+      no_log: true

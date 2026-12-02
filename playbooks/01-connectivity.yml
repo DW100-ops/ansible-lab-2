@@ -1,0 +1,14 @@
+---
+- name: My First Ansible Playbook
+  hosts: all
+  tasks:
+    - name: Check connectivity
+      ansible.builtin.ping:
+
+    - name: Display hostname
+      ansible.builtin.command: hostname
+      changed_when: false
+
+    - name: Display welcome message
+      ansible.builtin.debug:
+        msg: "Welcome to Ansible Automation Training"
